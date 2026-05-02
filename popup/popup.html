@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube CN Voice v2.0</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; width: 270px; padding: 14px; color: #333; }
+    h3 { margin: 0 0 14px; font-size: 15px; color: #1a1a1a; }
+    .row { margin-bottom: 10px; }
+    .row label { display: block; font-size: 12px; color: #555; margin-bottom: 3px; font-weight: 500; }
+    .row select, .row input[type=text], .row input[type=range] { width: 100%; box-sizing: border-box; }
+    .row select, .row input[type=text] { padding: 5px 6px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+    .row input[type=range] { vertical-align: middle; }
+    .row .range-row { display: flex; align-items: center; gap: 6px; }
+    .row .range-row input { flex: 1; }
+    .row .range-row span { font-size: 12px; min-width: 32px; text-align: right; color: #666; }
+    .voice-badge { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }
+    .badge-neural { background: #e8f5e9; color: #2e7d32; }
+    .badge-standard { background: #fff3e0; color: #e65100; }
+    .badge-fallback { background: #fce4ec; color: #c62828; }
+    button { width: 100%; padding: 8px; font-size: 13px; cursor: pointer; border: none; border-radius: 6px; background: #4285f4; color: white; font-weight: 500; margin-top: 10px; transition: background 0.2s; }
+    button:hover { background: #3367d6; }
+    button:disabled { background: #aaa; cursor: not-allowed; }
+    #status { font-size: 11px; color: #888; margin-top: 8px; text-align: center; min-height: 16px; }
+    .divider { border: none; border-top: 1px solid #eee; margin: 10px 0; }
+    .hint { font-size: 10px; color: #999; margin-top: 6px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h3>🎬 YouTube CN Voice <span style="font-size:11px;color:#888;">v2.0</span></h3>
+
+  <div class="row">
+    <label><input type="checkbox" id="toggle"> 启用实时翻译</label>
+  </div>
+
+  <div class="row">
+    <label>🎙️ 语音选择：</label>
+    <select id="voice-select"></select>
+  </div>
+
+  <div class="row">
+    <label>翻译模型：</label>
+    <select id="model-select">
+      <option value="google">Google Translate（免费）</option>
+      <option value="deepl">DeepL（需 API Key）</option>
+      <option value="baidu">Baidu API（需 API Key）</option>
+    </select>
+  </div>
+
+  <div class="row api-key-row" id="deepl-key-row" style="display:none">
+    <label>DeepL API Key：</label>
+    <input type="text" id="deepl-key" placeholder="输入你的 DeepL API Key">
+  </div>
+  <div class="row api-key-row" id="baidu-key-row" style="display:none">
+    <label>百度 API 配置（appid:secret）：</label>
+    <input type="text" id="baidu-key" placeholder="appid:secret">
+  </div>
+
+  <div class="row">
+    <label>🗣️ 语速</label>
+    <div class="range-row">
+      <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1.0">
+      <span id="rate-value">1.0x</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <button id="test">🔊 试听神经网络语音</button>
+  <div id="status"></div>
+  <div class="hint">💡 首次使用建议选择「晓晓 Neural」语音，效果最自然。<br>如果网络连接失败会自动回退到浏览器内置语音。</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

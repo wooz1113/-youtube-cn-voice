@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube CN Voice",
+  "version": "2.0",
+  "description": "实时将 YouTube 英文语音翻译为中文语音（微软神经网络语音）",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "wss://speech.platform.bing.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}
