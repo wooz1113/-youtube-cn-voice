@@ -47,17 +47,6 @@
    ```powershell
    Compress-Archive -Path * -DestinationPath youtube-cn-voice.zip
    ```
-   将生成的 `youtube-cn-voice.zip` 上传为 GitHub Release 的资产（Release 页面点击 **Attach binaries** 上传）。
 
----
-
-## 📢 版本信息
-
-| 版本 | Tag | 描述 |
-|------|-----|------|
-| 1.0.0 | `v1.0.0` | 初始公开发布 – 实时字幕捕获、Google 翻译、浏览器 TTS、UI 控件。
-| 1.0.1 | `v1.0.1` | （示例）修复重复朗读问题，改进字幕提取兼容性。
-
----
 
 如有任何问题或功能需求，欢迎在 **Issues** 区提交反馈。祝使用愉快 🎉
